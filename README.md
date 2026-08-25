@@ -12,7 +12,9 @@ The workflow is fully automated and runs monthly, while also supporting manual e
 
 ## 📌 Features
 
-- Fetches **all NSE derivatives symbols** from the official NSE API.
+- Fetches **NSE equity derivatives stock symbols** from NSE.
+- **Filters out indices** (e.g. `NIFTY`, `BANKNIFTY`, `FINNIFTY`, etc.) so only individual stocks are exported.
+- **TradingView-Ready Symbol Sanitization**: Automatically converts `-` and `&` to `_` (e.g., `BAJAJ-AUTO` → `BAJAJ_AUTO`, `M&M` → `M_M`, `NAM-INDIA` → `NAM_INDIA`) to prevent "Symbol not found" errors during TradingView watchlist imports.
 - Generates two output files:
   - `derivatives_symbols({count}).csv` → CSV with `Sr. No.` and `Symbol`
   - `tradingview_symbols({count}).txt` → Text file for TradingView import with `NSE:SYMBOL` format
@@ -34,7 +36,7 @@ F-O-Stocks-list/
 ├─ package-lock.json
 ├─ .github/
 │  └─ workflows/
-│      └─ release.yml        # GitHub Actions workflow
+│      └─ main.yml           # GitHub Actions workflow
 └─ README.md
 ```
 

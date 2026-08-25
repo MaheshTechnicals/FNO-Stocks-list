@@ -17,8 +17,8 @@ Thumbs.db
 .github/workflows/*.local
 
 # CSV and TXT outputs
-derivatives_symbols.csv
-tradingview_symbols.txt
+derivatives_symbols*.csv
+tradingview_symbols*.txt
 
 # Optional: local environment files
 .env
